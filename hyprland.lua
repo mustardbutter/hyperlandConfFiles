@@ -22,11 +22,22 @@
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
+
+
+
 hl.monitor({
-    output   = "",
+    output   = "DP-1",
     mode     = "preferred",
     position = "auto",
     scale    = "auto",
+})
+
+hl.monitor({
+  output = "HDMI-A-1",
+  mode = "preferred",
+  position = "auto",
+  scale = 1,
+  transform = 1, -- 90 градусов
 })
 
 
@@ -44,14 +55,14 @@ local menu        = "hyprlauncher"
 ---- AUTOSTART ----
 -------------------
 
+
 -- See https://wiki.hypr.land/configuring/core/autostart/
 
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function () 
-hl.exec_cmd(swaybg -o '*' -i '~/Pictures/wp.png')
--- hl.exec_cmd("nm-applet")
+hl.exec_cmd("swaybg -i /home/mustardb/Pictures/wp.png")
 -- hl.exec_cmd("waybar & hyprpaper & firefox")
 end)
 
