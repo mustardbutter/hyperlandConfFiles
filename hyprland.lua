@@ -104,12 +104,12 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in  = 3,
-        gaps_out = 5,
+        gaps_out = 3,
 
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(fd00ffff)", "rgba(fdff00ff)", "rgba(00ff38ff)", "rgba(00f9ffff)", "rgba(3c00ffff)"}, angle = 0 },
+            active_border   = { colors = {"rgba(ad88bdff)", "rgba(1b0057ff)"}, angle = 0 },
             inactive_border = "rgba(595959aa)",
         },
 
@@ -254,7 +254,8 @@ hl.config({
 
         follow_mouse = 1,
 
-        sensitivity = -1, -- -1.0 - 1.0, 0 means no modification.
+        sensitivity = -0.9, -- -1.0 - 1.0, 0 means no modification.
+        accel_profile = flat,
 
         touchpad = {
             natural_scroll = false,
@@ -262,18 +263,18 @@ hl.config({
     },
 })
 
-hl.gesture({
-    fingers = 3,
-    direction = "horizontal",
-    action = "workspace"
-})
+-- hl.gesture({
+--     fingers = 3,
+--     direction = "horizontal",
+--     action = "workspace"
+-- })
 
 -- Example per-device config
 -- See https://wiki.hypr.land/configuring/core/devices/ for more
-hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
+-- hl.device({
+--     name        = "epic-mouse-v1",
+--     sensitivity = -0.5,
+-- })
 
 
 ---------------------
@@ -318,6 +319,11 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- FULLSCREEN BIND
+
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
